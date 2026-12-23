@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Both Android APKs
 
 on:
   push:
@@ -6,12 +6,11 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-apks:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        # यह GitHub को आपके प्रोजेक्ट सब-फोल्डर के अंदर काम करने के लिए कहता है
-        working-directory: ./remote_ludo_complete_project
+    strategy:
+      matrix:
+        app: [controller-apk, game-apk]
 
     steps:
       - name: Checkout code
@@ -24,13 +23,15 @@ jobs:
           distribution: 'temurin'
 
       - name: Grant execute permission for gradlew
+        working-directory: ./remote_ludo_complete_project/${{ matrix.app }}
         run: chmod +x gradlew
 
       - name: Build Debug APK
+        working-directory: ./remote_ludo_complete_project/${{ matrix.app }}
         run: ./gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: remote-ludo-apk
-          path: remote_ludo_complete_project/app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ matrix.app }}
+          path: remote_ludo_complete_project/${{ matrix.app }}/app/build/outputs/apk/debug/*.apk
