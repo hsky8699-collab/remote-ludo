@@ -34,6 +34,7 @@ jobs:
           npm install @capacitor/android
           mkdir -p www
           cp *.html *.js *.css www/ 2>/dev/null || true
+          node -e 'const fs = require("fs"); const c = JSON.parse(fs.readFileSync("capacitor.config.json")); c.webDir = "www"; fs.writeFileSync("capacitor.config.json", JSON.stringify(c, null, 2));'
           npx cap add android
           npx cap sync android
 
