@@ -20,4 +20,4 @@
 5. दोनों matrix jobs सफल होने पर Artifacts से `game-apk-debug-apk` और `controller-apk-debug-apk` डाउनलोड करें. Artifact ZIP extract करके `app-debug.apk` install करें.
 
 ## जरूरी सीमाएँ
-यह playable prototype है, final commercial-grade game नहीं। Ludo King के proprietary graphics/sounds नहीं हैं। Firebase config के बिना internet remote काम नहीं करेगा। Debug APK testing के लिए है; Play Store/release के लिए signing key और release build चाहिए। दो फोन पर real testing के बाद rules, UX और edge cases को और सुधारना होगा.
+यह अभी परीक्षण योग्य prototype है; इसे final commercial-grade या Ludo King जैसा पूर्ण multiplayer game न मानें। Firebase config सेट है, लेकिन सुरक्षित live connection के लिए Firebase Authentication (Anonymous sign-in) enable करना और Database Rules लगाना बाकी है। Ludo King के proprietary graphics/sounds नहीं हैं। Firebase config के बिना internet remote काम नहीं करेगा। Debug APK testing के लिए है; Play Store/release के लिए signing key और release build चाहिए। दो फोन पर real testing के बाद rules, UX और edge cases को और सुधारना होगा.
