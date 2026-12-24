@@ -3,8 +3,8 @@
     "rooms": {
       "$room": {
         ".read": "auth != null",
-        ".write": "auth != null",
         "command": {
+          ".write": "auth != null",
           ".validate": "newData.hasChildren(['type', 'id']) && newData.child('id').isString() && ((newData.child('type').val() === 'dice' && newData.hasChild('number') && newData.child('number').isNumber() && newData.child('number').val() >= 1 && newData.child('number').val() <= 6) || (newData.child('type').val() === 'reset' && !newData.hasChild('number')))"
         }
       }
