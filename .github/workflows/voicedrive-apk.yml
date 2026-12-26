@@ -31,12 +31,12 @@ jobs:
           python3 -m pip install --user buildozer==1.5.0 cython==0.29.36
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Build debug APK
-        working-directory: voicedrive-python/VoiceDrive-Python
+        working-directory: voicedrive-python
         run: buildozer -v android debug
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: VoiceDrive-Python-debug-apk
-          path: voicedrive-python/VoiceDrive-Python/bin/*.apk
+          path: voicedrive-python/bin/*.apk
           if-no-files-found: error
           retention-days: 14
