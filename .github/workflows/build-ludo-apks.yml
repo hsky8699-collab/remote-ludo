@@ -1,0 +1,61 @@
+name: Build Ludo Game and Remote Control APKs
+
+on:
+  push:
+    branches: [ludo-king-build-ci]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout build scripts
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Fetch the exact source snapshot supplied in the ZIP and apply controller
+        run: |
+          set -euo pipefail
+          git clone https://github.com/Vinaykpro/Ludo_King_Clone.git ludo-project
+          cd ludo-project
+          git checkout 0d22b1ceb7231039e5c875ea94d7013ff5bd5079
+          python3 "$GITHUB_WORKSPACE/build-support/apply-remote-control.py" "$GITHUB_WORKSPACE/ludo-project"
+          chmod +x ./gradlew
+
+      - name: Build Game and Control Panel APKs
+        working-directory: ludo-project
+        run: ./gradlew --no-daemon :app:assembleDebug :controller:assembleDebug
+
+      - name: Upload Game APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ludo-game-debug-apk
+          path: ludo-project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Control Panel APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ludo-control-panel-debug-apk
+          path: ludo-project/controller/build/outputs/apk/debug/controller-debug.apk
+          if-no-files-found: error
+          retention-days: 7
