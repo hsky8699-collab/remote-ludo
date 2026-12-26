@@ -3,6 +3,15 @@ from pathlib import Path
 import re, sys
 root = Path(sys.argv[1]).resolve()
 
+# Put Google's Maven Central mirror before Maven Central to avoid transient 429s.
+for gradle_file in (root / "build.gradle", root / "settings.gradle"):
+    if gradle_file.exists():
+        gradle_text = gradle_file.read_text(encoding="utf-8")
+        mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
+        if mirror not in gradle_text:
+            gradle_text = gradle_text.replace("mavenCentral()", mirror + "\\n        mavenCentral()")
+            gradle_file.write_text(gradle_text, encoding="utf-8")
+
 def write(rel, content):
     p = root / rel
     p.parent.mkdir(parents=True, exist_ok=True)
