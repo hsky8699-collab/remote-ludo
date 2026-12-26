@@ -9,7 +9,7 @@ for gradle_file in (root / "build.gradle", root / "settings.gradle"):
         gradle_text = gradle_file.read_text(encoding="utf-8")
         mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
         if mirror not in gradle_text:
-            gradle_text = gradle_text.replace("mavenCentral()", mirror + "\\n        mavenCentral()")
+            gradle_text = gradle_text.replace("mavenCentral()", mirror + "\n        mavenCentral()")
             gradle_file.write_text(gradle_text, encoding="utf-8")
 
 def write(rel, content):
