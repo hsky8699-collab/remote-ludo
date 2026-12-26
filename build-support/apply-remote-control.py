@@ -53,7 +53,7 @@ for name in ("SplashActivity.java", "HomeActivity.java", "MainActivity.java"):
 p = root / "app/src/main/java/com/vinaykpro/ludoking/MainActivity.java"
 s = p.read_text(encoding="utf-8")
 if "import android.app.AlertDialog;" not in s:
-    s = s.replace("package com.vinaykpro.ludoking;\\n", "package com.vinaykpro.ludoking;\\n\\nimport android.app.AlertDialog;\\n", 1)
+    s = s.replace("package com.vinaykpro.ludoking;\n", "package com.vinaykpro.ludoking;\n\nimport android.app.AlertDialog;\n", 1)
 imports = """import java.net.Inet4Address;
 import java.net.NetworkInterface;
 import java.net.ServerSocket;
