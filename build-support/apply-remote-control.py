@@ -9,14 +9,14 @@ def write(rel, content):
     p.write_text(content, encoding="utf-8")
 
 p = root / "build.gradle"
-s = p.read_text(encoding="utf-8").replace("com.android.tools.build:gradle:7.0.2", "com.android.tools.build:gradle:8.2.2")
+s = p.read_text(encoding="utf-8").replace("com.android.tools.build:gradle:7.0.2", "com.android.tools.build:gradle:7.4.2")
 p.write_text(s, encoding="utf-8")
 
 p = root / "gradle/wrapper/gradle-wrapper.properties"
-p.write_text(p.read_text(encoding="utf-8").replace("gradle-7.2-bin.zip", "gradle-8.2.1-bin.zip"), encoding="utf-8")
+p.write_text(p.read_text(encoding="utf-8").replace("gradle-7.2-bin.zip", "gradle-7.5.1-bin.zip"), encoding="utf-8")
 
 p = root / "app/build.gradle"
-p.write_text(p.read_text(encoding="utf-8").replace("android {\n    compileSdk 33", 'android {\n    namespace "com.vinaykpro.ludoking"\n    compileSdk 34'), encoding="utf-8")
+p.write_text(p.read_text(encoding="utf-8").replace("android {\n    compileSdk 33", 'android {\n    namespace "com.vinaykpro.ludoking"\n    compileSdk 33'), encoding="utf-8")
 
 p = root / "settings.gradle"
 p.write_text(p.read_text(encoding="utf-8").replace("include ':app'", "include ':app', ':controller'"), encoding="utf-8")
@@ -200,11 +200,11 @@ write("controller/build.gradle", """plugins {
 }
 android {
     namespace 'com.hsky.ludocontrol'
-    compileSdk 34
+    compileSdk 33
     defaultConfig {
         applicationId 'com.hsky.ludocontrol'
         minSdk 21
-        targetSdk 34
+        targetSdk 33
         versionCode 1
         versionName '1.0.0'
     }
