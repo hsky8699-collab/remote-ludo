@@ -161,7 +161,23 @@ new_destroy = """    @Override
         }, "LudoRemoteServer");
         remoteServerThread.start();
         String ip = getLocalIpv4Address();
-        Toast.makeText(this, "Remote Panel: " + (ip == null ? "check Wi-Fi IP" : ip) + ":" + REMOTE_CONTROL_PORT + "  PIN " + remoteControlPin, Toast.LENGTH_LONG).show();
+        String connectionDetails = "Game phone IP: " + (ip == null ? "Wi-Fi IP unavailable" : ip)
+                + "\nPort: " + REMOTE_CONTROL_PORT + "\nPIN: " + remoteControlPin
+                + "\n\nConnect the second phone to the same Wi-Fi, then enter these details in Ludo Remote Control.";
+        new AlertDialog.Builder(this)
+                .setTitle("Remote Control Ready")
+                .setMessage(connectionDetails)
+                .setPositiveButton("OK", null)
+                .setNeutralButton("Show again", (dialog, which) -> showRemoteControlDetails())
+                .show();
+    }
+
+    private void showRemoteControlDetails() {
+        String ip = getLocalIpv4Address();
+        String details = "Game phone IP: " + (ip == null ? "Wi-Fi IP unavailable" : ip)
+                + "\nPort: " + REMOTE_CONTROL_PORT + "\nPIN: " + remoteControlPin;
+        new AlertDialog.Builder(this).setTitle("Remote Control Details")
+                .setMessage(details).setPositiveButton("OK", null).show();
     }
 
     private void stopRemoteControlServer() {
@@ -251,6 +267,7 @@ public class ControllerActivity extends Activity {
     private TextView status;
     private Socket socket;
     private PrintWriter writer;
+    private BufferedReader reader;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
 
     @Override public void onCreate(Bundle state) {
@@ -358,7 +375,7 @@ public class ControllerActivity extends Activity {
                 closeSocket();
                 socket = new Socket(host, 39123);
                 writer = new PrintWriter(socket.getOutputStream(), true);
-                BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                 writer.println("AUTH:" + pin);
                 String reply = reader.readLine();
                 runOnUiThread(() -> status.setText("CONNECTED".equals(reply) ? "Connected to game" : "Connection rejected: " + reply));
@@ -374,7 +391,8 @@ public class ControllerActivity extends Activity {
             try {
                 if (socket == null || socket.isClosed() || writer == null) throw new IllegalStateException("Not connected");
                 writer.println(command);
-                runOnUiThread(() -> status.setText("Sent: " + command));
+                String reply = reader != null ? reader.readLine() : null;
+                runOnUiThread(() -> status.setText(reply == null ? "No reply from game" : "Game: " + reply));
             } catch (Exception e) {
                 runOnUiThread(() -> status.setText("Not connected. Connect to the game first."));
             }
@@ -384,6 +402,7 @@ public class ControllerActivity extends Activity {
         try { if (socket != null) socket.close(); } catch (Exception ignored) { }
         socket = null;
         writer = null;
+        reader = null;
     }
     @Override protected void onDestroy() {
         closeSocket();
