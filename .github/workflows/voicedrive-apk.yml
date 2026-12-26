@@ -1,0 +1,42 @@
+name: Build VoiceDrive Python APK
+on:
+  push:
+    branches: [voicedrive-python]
+    paths:
+      - 'voicedrive-python/**'
+      - '.github/workflows/voicedrive-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout separate VoiceDrive branch
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev libsqlite3-dev
+      - name: Install Buildozer
+        run: |
+          python3 -m pip install --user --upgrade pip
+          python3 -m pip install --user buildozer==1.5.0 cython==0.29.36
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build debug APK
+        working-directory: voicedrive-python/VoiceDrive-Python
+        run: buildozer -v android debug
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceDrive-Python-debug-apk
+          path: voicedrive-python/VoiceDrive-Python/bin/*.apk
+          if-no-files-found: error
+          retention-days: 14
