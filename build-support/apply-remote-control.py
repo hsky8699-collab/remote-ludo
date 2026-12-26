@@ -162,7 +162,7 @@ new_destroy = """    @Override
         remoteServerThread.start();
         String ip = getLocalIpv4Address();
         String connectionDetails = "Game phone IP: " + (ip == null ? "Wi-Fi IP unavailable" : ip)
-                + "\\nPort: " + REMOTE_CONTROL_PORT + "\nPIN: " + remoteControlPin
+                + "\\nPort: " + REMOTE_CONTROL_PORT + "\\nPIN: " + remoteControlPin
                 + "\\n\\nConnect the second phone to the same Wi-Fi, then enter these details in Ludo Remote Control.";
         new AlertDialog.Builder(this)
                 .setTitle("Remote Control Ready")
@@ -175,7 +175,7 @@ new_destroy = """    @Override
     private void showRemoteControlDetails() {
         String ip = getLocalIpv4Address();
         String details = "Game phone IP: " + (ip == null ? "Wi-Fi IP unavailable" : ip)
-                + "\\nPort: " + REMOTE_CONTROL_PORT + "\nPIN: " + remoteControlPin;
+                + "\\nPort: " + REMOTE_CONTROL_PORT + "\\nPIN: " + remoteControlPin;
         new AlertDialog.Builder(this).setTitle("Remote Control Details")
                 .setMessage(details).setPositiveButton("OK", null).show();
     }
